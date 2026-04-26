@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking — CRAFTSVILLA</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="booking.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">CRAFTSVILLA</div>
+
+      <nav class="nav-links">
+        <a href="index.html">HJEM</a>
+        <a href="booking.html">BOOKING</a>
+        <a href="gallery.html">GALLERI</a>
+        <a href="feedback.html">FEEDBACK</a>
+      </nav>
+
+      <a href="booking.html" class="btn">Book nå</a>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <p class="small-text">Reserver din plass</p>
+      <h1>Book en workshop</h1>
+      <p class="header-sub">
+        Velg kunstform, dato og tidspunkt som passer deg.
+      </p>
+    </section>
+
+    <!-- STEP 1: ART FORM -->
+    <section class="booking-section">
+      <h2>1. Velg kunstform</h2>
+      <p class="step-sub">Klikk på kunstformen du ønsker å booke.</p>
+
+      <div class="booking-cards" id="artCards">
+        <div class="booking-card" data-art="mosaikk" onclick="selectArt(this)">
+          <img
+            class="booking-card-img"
+            src="images/daniela-paola-alchapar-e6JeROLRSxs-unsplash.jpg"
+            alt="Mosaikksett"
+          />
+          <div class="booking-card-body">
+            <span class="card-tag">Mosaikk kunst</span>
+            <h3>Mosaikksett</h3>
+            <p>
+              Sett inkluderer: Ramme, A4 størrelse treplate, små fargede
+              steiner, gummi.
+            </p>
+            <span class="card-price">400 kr</span>
+          </div>
+        </div>
+
+        <div class="booking-card" data-art="akvarell" onclick="selectArt(this)">
+          <img
+            class="booking-card-img"
+            src="images/greg-rosenke-TMXIWZncTZU-unsplash.jpg"
+            alt="Akvarellsett"
+          />
+          <div class="booking-card-body">
+            <span class="card-tag">Akvarellmaling</span>
+            <h3>Akvarellsett</h3>
+            <p>
+              Sett inkluderer: Ramme, akvarellpapir med designmal,
+              akvarellfarger, pensler.
+            </p>
+            <span class="card-price">200 kr</span>
+          </div>
+        </div>
+
+        <div class="booking-card" data-art="lerret" onclick="selectArt(this)">
+          <img
+            class="booking-card-img"
+            src="images/scott-webb-dnBYmV_gdhk-unsplash.jpg"
+            alt="Lerretssett"
+          />
+          <div class="booking-card-body">
+            <span class="card-tag">Lerretsmaling</span>
+            <h3>Lerretssett</h3>
+            <p>
+              Sett inkluderer: Ramme, akrylpapir med designmal, akrylfarger,
+              pensler.
+            </p>
+            <span class="card-price">300 kr</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shows which art form is selected -->
+      <p class="selection-feedback" id="artFeedback"></p>
+    </section>
+
+    <!-- STEP 2: DATE & TIME  -->
+    <section class="booking-section">
+      <h2>2. Velg dato og tidspunkt</h2>
+      <p class="step-sub">Velg en dato og et ledig tidspunkt.</p>
+
+      <div class="date-time-wrapper">
+        <!-- Date picker -->
+        <div class="input-group">
+          <label for="bookingDate">Dato</label>
+          <input
+            type="date"
+            id="bookingDate"
+            class="date-input"
+            onchange="updateTimeSlots()"
+          />
+        </div>
+
+        <!-- Time slots -->
+        <div class="input-group">
+          <label for="Tidspunkt"></label>
+          <div class="time-slots" id="timeSlots">
+            <button class="time-slot" onclick="selectTime(this)">10:00</button>
+            <button class="time-slot" onclick="selectTime(this)">12:00</button>
+            <button class="time-slot" onclick="selectTime(this)">14:00</button>
+            <button class="time-slot" onclick="selectTime(this)">16:00</button>
+            <button class="time-slot" onclick="selectTime(this)">18:00</button>
+          </div>
+          <p class="slot-legend">
+            <span class="legend-dot legend-full"></span> Fullt
+          </p>
+        </div>
+      </div>
+
+      <p class="selection-feedback" id="timeFeedback"></p>
+    </section>
+
+    <!-- STEP: 3 GUESTS + CONFIRM -->
+    <section class="booking-section">
+      <h2>3. Antall deltakere</h2>
+      <p class="step-sub">Hvor mange skal delta på workshopen?</p>
+
+      <div class="guests-wrapper">
+        <div class="input-group">
+          <label for="guestCount">Antall deltakere</label>
+          <input
+            type="number"
+            id="guestCount"
+            class="guest-input"
+            min="1"
+            max="20"
+            placeholder="F.eks. 4"
+          />
+        </div>
+      </div>
+
+      <!-- Booking summary -->
+      <div class="booking-summary" id="bookingSummary">
+        <h3>Din bestilling</h3>
+        <div class="summary-row">
+          <span>Kunstform:</span>
+          <span id="summaryArt">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Dato:</span>
+          <span id="summaryDate">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Tidspunkt:</span>
+          <span id="summaryTime">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Deltakere:</span>
+          <span id="summaryGuests">—</span>
+        </div>
+      </div>
+
+      <button class="btn btn-confirm" onclick="confirmBooking()">
+        Bekreft booking
+      </button>
+
+      <!-- Confirmation message (hidden until submitted) -->
+      <div class="confirm-message" id="confirmMessage">
+        <p>✓ Takk! Din booking er mottatt. Vi gleder oss til å se deg!</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-logo">CRAFTSVILLA</div>
+      <nav class="footer-links">
+        <a href="index.html">Hjem</a>
+        <a href="booking.html">Booking</a>
+        <a href="gallery.html">Galleri</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <p class="footer-copy">© 2026 CRAFTSVILLA</p>
+    </footer>
+
+    <script src="booking.js"></script>
+  </body>
+</html>
